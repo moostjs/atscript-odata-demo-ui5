@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pages' layout. The service's $metadata gives the labels, texts, value lists, capabilities, version tokens and
+     when each action is available; this file adds what Fiori elements draws from them: the columns and filters of
+     each list (UI.LineItem, UI.SelectionFields), the object pages' titles, header figures and sections (UI.HeaderInfo,
+     UI.DataPoint, UI.HeaderFacets, UI.Facets, UI.FieldGroup), the actions' buttons (UI.DataFieldForAction) and the
+     colour of an order's status (Criticality). -->
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+  <edmx:Reference Uri="/odata/v4/roastery/$metadata">
+    <edmx:Include Namespace="Roastery"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="roastery.annotations">
+
+      <!-- ── Coffees ─────────────────────────────────────────────────────────────────────────── -->
+
+      <Annotations Target="Roastery.Coffee">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Coffee"/>
+            <PropertyValue Property="TypeNamePlural" String="Coffees"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="originName"/></Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>origin_code</PropertyPath>
+            <PropertyPath>process_code</PropertyPath>
+            <PropertyPath>active</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <!-- an unbound action, on the list's toolbar: its coffee is picked in its dialog -->
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Receive beans"/>
+              <PropertyValue Property="Action" String="Roastery.EntityContainer/receiveBeans"/>
+            </Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="origin_code"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="process_code"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="score"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="price"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="stockKg"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="active"/></Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="price">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Price per kg"/>
+            <PropertyValue Property="Value" Path="price"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="stock">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Stock (kg)"/>
+            <PropertyValue Property="Value" Path="stockKg"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#price"/></Record>
+            <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#stock"/></Record>
+          </Collection>
+        </Annotation>
+        <!-- Retire is available while the coffee is on sale (Core.OperationAvailable in the $metadata) -->
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Retire"/>
+              <PropertyValue Property="Action" String="Roastery.retire"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="details">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="origin_code"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="region_code"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="process_code"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="roastLevel"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="score"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="notes"/></Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="priceAndStock">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="price"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="costPrice"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="stockKg"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="active"/></Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="details"/>
+              <PropertyValue Property="Label" String="Details"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#details"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="priceAndStock"/>
+              <PropertyValue Property="Label" String="Price and stock"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#priceAndStock"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+      <!-- The value lists below are the service's, with the constant moved last: Fiori elements shows the first
+           parameter's column in a dropdown, and that column first in a value help's table -->
+      <Annotations Target="Roastery.Coffee/origin_code">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Origins"/>
+            <PropertyValue Property="CollectionPath" String="Countries"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="origin_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="originName"/>
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+                <Record Type="Common.ValueListParameterConstant">
+                  <PropertyValue Property="ValueListProperty" String="isOrigin"/>
+                  <PropertyValue Property="Constant" String="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+
+      <!-- receiveBeans' coffee is picked from the coffees -->
+      <Annotations Target="Roastery.receiveBeans/coffee">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Coffees"/>
+            <PropertyValue Property="CollectionPath" String="Coffees"/>
+            <PropertyValue Property="SearchSupported" Bool="true"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="coffee"/>
+                  <PropertyValue Property="ValueListProperty" String="ID"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="originName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="stockKg"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+
+      <!-- ── Orders ──────────────────────────────────────────────────────────────────────────── -->
+
+      <Annotations Target="Roastery.Order">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Order"/>
+            <PropertyValue Property="TypeNamePlural" String="Orders"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value">
+                  <Apply Function="odata.concat"><String>Order </String><Path>ID</Path></Apply>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="cafeName"/></Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>status_code</PropertyPath>
+            <PropertyPath>cafe_ID</PropertyPath>
+            <PropertyPath>orderDate</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="ID"/></Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="status_code"/>
+              <PropertyValue Property="Criticality">
+                <!-- new: neutral, confirmed: information, shipped or delivered: positive, cancelled: negative -->
+                <If>
+                  <Eq><Path>status_code</Path><String>X</String></Eq>
+                  <Int>1</Int>
+                  <If>
+                    <Eq><Path>status_code</Path><String>C</String></Eq>
+                    <Int>5</Int>
+                    <If>
+                      <Or>
+                        <Eq><Path>status_code</Path><String>S</String></Eq>
+                        <Eq><Path>status_code</Path><String>D</String></Eq>
+                      </Or>
+                      <Int>3</Int>
+                      <Int>0</Int>
+                    </If>
+                  </If>
+                </If>
+              </PropertyValue>
+            </Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="cafe_ID"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="orderDate"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="deliveryDate"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="total"/></Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="status">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Status"/>
+            <PropertyValue Property="Value" Path="status_code"/>
+            <PropertyValue Property="Criticality">
+              <If>
+                <Eq><Path>status_code</Path><String>X</String></Eq>
+                <Int>1</Int>
+                <If>
+                  <Eq><Path>status_code</Path><String>C</String></Eq>
+                  <Int>5</Int>
+                  <If>
+                    <Or>
+                      <Eq><Path>status_code</Path><String>S</String></Eq>
+                      <Eq><Path>status_code</Path><String>D</String></Eq>
+                    </Or>
+                    <Int>3</Int>
+                    <Int>0</Int>
+                  </If>
+                </If>
+              </If>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="total">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Total"/>
+            <PropertyValue Property="Value" Path="total"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#status"/></Record>
+            <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#total"/></Record>
+          </Collection>
+        </Annotation>
+        <!-- each is available by the order's state (Core.OperationAvailable in the $metadata) -->
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Confirm"/>
+              <PropertyValue Property="Action" String="Roastery.confirm"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Ship"/>
+              <PropertyValue Property="Action" String="Roastery.ship"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Cancel order"/>
+              <PropertyValue Property="Action" String="Roastery.cancel"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="details">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="country_code"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="cafe_ID"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="city"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="orderDate"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="deliveryDate"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="note"/></Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="details"/>
+              <PropertyValue Property="Label" String="Order"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#details"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="items"/>
+              <PropertyValue Property="Label" String="Items"/>
+              <PropertyValue Property="Target" AnnotationPath="items/@UI.LineItem"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+      <Annotations Target="Roastery.Order/country_code">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Countries"/>
+            <PropertyValue Property="CollectionPath" String="Countries"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="country_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="countryName"/>
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+                <Record Type="Common.ValueListParameterConstant">
+                  <PropertyValue Property="ValueListProperty" String="isMarket"/>
+                  <PropertyValue Property="Constant" String="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+
+      <Annotations Target="Roastery.OrderItem/coffee_ID">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Coffees on sale"/>
+            <PropertyValue Property="CollectionPath" String="Coffees"/>
+            <PropertyValue Property="SearchSupported" Bool="true"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="coffee_ID"/>
+                  <PropertyValue Property="ValueListProperty" String="ID"/>
+                </Record>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="coffeeName"/>
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="unitPrice"/>
+                  <PropertyValue Property="ValueListProperty" String="price"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="originName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="stockKg"/>
+                </Record>
+                <Record Type="Common.ValueListParameterConstant">
+                  <PropertyValue Property="ValueListProperty" String="active"/>
+                  <PropertyValue Property="Constant" String="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+
+      <Annotations Target="Roastery.OrderItem">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Items"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="coffeeName"/></Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="coffee_ID"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="quantityKg"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="unitPrice"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="amount"/></Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="amount">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Amount"/>
+            <PropertyValue Property="Value" Path="amount"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#amount"/></Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="details">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="coffee_ID"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="quantityKg"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="unitPrice"/></Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="details"/>
+              <PropertyValue Property="Label" String="Item"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#details"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+      <!-- ── Cafés ───────────────────────────────────────────────────────────────────────────── -->
+
+      <Annotations Target="Roastery.Cafe">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Café"/>
+            <PropertyValue Property="TypeNamePlural" String="Cafés"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField"><PropertyValue Property="Value" Path="city"/></Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>country_code</PropertyPath>
+            <PropertyPath>city</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="country_code"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="city"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Value" Path="email"/></Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="details">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="name"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="country_code"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="city"/></Record>
+                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="email"/></Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="details"/>
+              <PropertyValue Property="Label" String="Café"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#details"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+      <Annotations Target="Roastery.Cafe/country_code">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Countries"/>
+            <PropertyValue Property="CollectionPath" String="Countries"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="country_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="countryName"/>
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+                <Record Type="Common.ValueListParameterConstant">
+                  <PropertyValue Property="ValueListProperty" String="isMarket"/>
+                  <PropertyValue Property="Constant" String="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
