@@ -4,8 +4,8 @@ Roastery is a coffee roaster's wholesale desk: coffees, orders with their items,
 Roastery OData v4 service in the stock SAP Fiori® elements V4 templates, List Report and Object Page, on
 [OpenUI5](https://openui5.org). The templates are unchanged. The pages come from the service's `$metadata`, with its
 labels, texts, value lists, capabilities, version tokens and when each action is available, plus the app's annotation
-file, which says what goes where. The app's own code is a header with the three lists, and the dialogs of Create and
-Add item. The app is in English, like the service,
+file, which says what goes where. The app's own code is a header with its pages, the Overview, and the dialogs of
+Create and Add item. The app is in English, like the service,
 whatever the browser's language, its dates and numbers included.
 
 ## Run it
@@ -41,14 +41,20 @@ Create and Add item are the app's own custom actions, on Fiori elements' extensi
 V4 offers Create only on services with drafts or sticky sessions, which the Roastery service doesn't have. For the same
 reason there is no Edit button: fields are edited in place.
 
+The Overview, where the app starts, shows the order pipeline, the revenue of the last six months, the bestsellers of
+the last 12 weeks and the beans in stock by origin. It is a custom page, on Fiori elements' extension point for one,
+made of standard OpenUI5 controls: Fiori elements' Overview Page template and SAP's chart libraries come only with
+SAPUI5, so its bars are a small SVG chart of its own.
+
 ## What's where
 
 | Path | What |
 | --- | --- |
-| `webapp/manifest.json` | the app: three List Reports and their Object Pages (Fiori elements' templates), their routes, and the service |
+| `webapp/manifest.json` | the app: the Overview, three List Reports and their Object Pages (Fiori elements' templates), their routes, and the service |
 | `webapp/annotations/annotation.xml` | the layout: columns, filters, titles, header figures, sections, action buttons, the order status's colours, and that the list reads the coffees again after Reprice all. It also repeats four of the service's value lists with their constant moved last, since Fiori elements shows a dropdown's first column |
 | `webapp/Component.js` | the Fiori elements app component; everything else is in the manifest |
-| `webapp/shell/` | a header with the three lists and About. Fiori elements on OpenUI5 has no launchpad, so this small view holds the app, and its tabs go to the app's lists |
+| `webapp/shell/` | a header with the Overview, the three lists and About. Fiori elements on OpenUI5 has no launchpad, so this small view holds the app, and its tabs go to the app's pages |
+| `webapp/ext/overview/` | the Overview: its view, its controller, which reads the page's data in one `$batch`, its bar chart (`BarChart.js`) and its styles |
 | `webapp/ext/` | Create and Add item: the actions (`Create.js`, wired in the manifest's `controlConfiguration`), a dialog over a new row that the service creates on Create (`CreateDialog.js`), and one dialog for each (`*.fragment.xml`) |
 | `webapp/index.html`, `webapp/i18n/`, `webapp/favicon.svg` | the page, its texts and the roaster's bean |
 | `ui5.yaml` | the OpenUI5 libraries the app uses, and the dev server's two additions below |
