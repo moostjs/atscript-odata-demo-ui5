@@ -13,8 +13,8 @@
       >
         <core:Item key="{code}" text="{name}" />
       </Select>
-      <Label text="{city##@com.sap.vocabularies.Common.v1.Label}" required="true" />
-      <Input value="{city}" required="true" />
+      <Label text="{city##@com.sap.vocabularies.Common.v1.Label}" />
+      <Input value="{city}" />
     </f:SimpleForm>
     <beginButton>
       <Button text="{i18n>create}" type="Emphasized" press=".onCreate" />
