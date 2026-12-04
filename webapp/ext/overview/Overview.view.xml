@@ -1,0 +1,86 @@
+<!-- The Overview: a custom page (Fiori elements' flexible programming model, the route Overview in manifest.json) of
+     standard OpenUI5 controls, four cards with the roastery at a glance. Overview.controller.js reads their data
+     into the model "ov"; the bars are BarChart.js. -->
+<mvc:View
+  controllerName="roastery.ext.overview.Overview"
+  height="100%"
+  xmlns="sap.m"
+  xmlns:card="sap.f.cards"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.f"
+  xmlns:l="sap.ui.layout"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:ov="roastery.ext.overview"
+  core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+>
+  <Page title="{i18n>overview}" showHeader="false" class="sapUiResponsiveContentPadding">
+    <MessageStrip text="{ov>/error}" type="Error" showIcon="true" visible="{= !!${ov>/error} }" class="sapUiSmallMarginBottom" />
+    <l:Grid defaultSpan="XL12 L12 M12 S12" containerQuery="true" hSpacing="0">
+      <!-- the orders in each status; a tile opens the Orders list -->
+      <f:Card>
+        <f:header>
+          <card:Header title="{i18n>pipeline}" />
+        </f:header>
+        <f:content>
+          <FlexBox items="{ov>/stages}" wrap="Wrap" renderType="Bare" class="roasteryPipeline sapUiSmallMargin">
+            <GenericTile
+              header="{ov>statusName}"
+              frameType="OneByHalf"
+              sizeBehavior="{= ${device>/system/phone} ? 'Small' : 'Responsive' }"
+              press=".onStage"
+            >
+              <customData>
+                <core:CustomData key="apart" value="{= ${ov>status_code} === 'X' ? 'true' : 'false' }" writeToDom="true" />
+              </customData>
+              <tileContent>
+                <TileContent>
+                  <ObjectStatus text="{ov>orders}" state="{ov>state}" icon="{ov>icon}" class="sapMObjectStatusLarge" />
+                </TileContent>
+              </tileContent>
+            </GenericTile>
+          </FlexBox>
+        </f:content>
+      </f:Card>
+
+      <f:Card>
+        <f:layoutData>
+          <l:GridData span="XL7 L7 M12 S12" />
+        </f:layoutData>
+        <f:header>
+          <card:Header title="{i18n>revenue}" subtitle="{ov>/currency}" />
+        </f:header>
+        <f:content>
+          <ov:BarChart bars="{ov>/months}" class="sapUiSmallMargin" />
+        </f:content>
+      </f:Card>
+
+      <!-- a row opens the coffee's page -->
+      <f:Card>
+        <f:layoutData>
+          <l:GridData span="XL5 L5 M12 S12" />
+        </f:layoutData>
+        <f:header>
+          <card:Header title="{i18n>bestsellers}" subtitle="{i18n>lastWeeks}" />
+        </f:header>
+        <f:content>
+          <List items="{ov>/best}" itemPress=".onBestseller" backgroundDesign="Transparent" showSeparators="Inner">
+            <StandardListItem
+              type="Navigation"
+              title="{parts: ['i18n>ranked', 'ov>rank', 'ov>name'], formatter: 'formatMessage'}"
+              description="{parts: ['i18n>coffeeLine', 'ov>originName', 'ov>processName', 'ov>score'], formatter: 'formatMessage'}"
+            />
+          </List>
+        </f:content>
+      </f:Card>
+
+      <f:Card>
+        <f:header>
+          <card:Header title="{i18n>stock}" subtitle="{i18n>kg}" />
+        </f:header>
+        <f:content>
+          <ov:BarChart bars="{ov>/origins}" rows="true" class="sapUiSmallMargin" />
+        </f:content>
+      </f:Card>
+    </l:Grid>
+  </Page>
+</mvc:View>

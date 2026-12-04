@@ -1,0 +1,77 @@
+/* The Overview's own styles (manifest.json, sap.ui5/resources): the layout of the pipeline's tiles and of BarChart.js.
+   Colours and fonts are the theme's parameters, so the page follows the theme. */
+
+/* The order pipeline: its tiles in a row that wraps, Cancelled apart */
+.roasteryPipeline {
+  gap: 0.5rem;
+}
+.roasteryPipeline [data-apart="true"] {
+  margin-inline-start: 1.5rem;
+}
+@media (max-width: 599px) {
+  .roasteryPipeline [data-apart="true"] {
+    margin-inline-start: 0;
+  }
+}
+
+/* BarChart.js, as wide as the card */
+.roasteryBarChart,
+.roasteryBarChartRows {
+  flex: 1;
+  min-width: 0;
+}
+
+/* BarChart.js: columns */
+.roasteryBarChart svg {
+  display: block;
+}
+.roasteryBarChart text {
+  font-family: var(--sapFontFamily);
+  font-size: var(--sapFontSmallSize);
+  fill: var(--sapContent_LabelColor);
+}
+.roasteryBarChart .roasteryBarChartValue {
+  fill: var(--sapTextColor);
+}
+.roasteryBarChart .roasteryBarChartCurrent {
+  font-family: var(--sapFontBoldFamily);
+  fill: var(--sapTextColor);
+}
+.roasteryBarChartAxis {
+  stroke: var(--sapList_BorderColor);
+}
+.roasteryBar {
+  fill: var(--sapChart_OrderedColor_1);
+}
+/* this month, not over yet */
+.roasteryBarCurrent {
+  fill: var(--sapChart_Sequence_1_Plus3);
+}
+
+/* BarChart.js: rows, in two columns where they fit */
+.roasteryBarChartRows ul {
+  columns: 2 20rem;
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.roasteryBarChartRows li {
+  display: grid;
+  grid-template-columns: 8rem 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  break-inside: avoid;
+  font-family: var(--sapFontFamily);
+  font-size: var(--sapFontSize);
+  color: var(--sapTextColor);
+}
+.roasteryBarChartRows svg {
+  display: block;
+}
+.roasteryBarChartRows b {
+  text-align: end;
+  font-family: var(--sapFontBoldFamily);
+  font-weight: normal;
+}

@@ -46,10 +46,16 @@
     "dependencies": {
       "minUI5Version": "1.153.0",
       "libs": {
+        "sap.f": {},
         "sap.m": {},
         "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.fe.core": {},
         "sap.fe.templates": {}
       }
+    },
+    "resources": {
+      "css": [{ "uri": "ext/overview/Overview.css" }]
     },
     "contentDensities": {
       "compact": true,
@@ -76,7 +82,8 @@
     },
     "routing": {
       "routes": [
-        { "name": "CoffeesList", "pattern": ":?query:", "target": "CoffeesList" },
+        { "name": "Overview", "pattern": ":?query:", "target": "Overview" },
+        { "name": "CoffeesList", "pattern": "Coffees:?query:", "target": "CoffeesList" },
         { "name": "CoffeesObjectPage", "pattern": "Coffees({key}):?query:", "target": "CoffeesObjectPage" },
         { "name": "OrdersList", "pattern": "Orders:?query:", "target": "OrdersList" },
         { "name": "OrdersObjectPage", "pattern": "Orders({key}):?query:", "target": "OrdersObjectPage" },
@@ -85,10 +92,23 @@
         { "name": "CafesObjectPage", "pattern": "Cafes({key}):?query:", "target": "CafesObjectPage" }
       ],
       "targets": {
+        "Overview": {
+          "type": "Component",
+          "id": "Overview",
+          "name": "sap.fe.core.fpm",
+          "contextPattern": "",
+          "options": {
+            "settings": {
+              "viewName": "roastery.ext.overview.Overview",
+              "contextPath": "/Orders"
+            }
+          }
+        },
         "CoffeesList": {
           "type": "Component",
           "id": "CoffeesList",
           "name": "sap.fe.templates.ListReport",
+          "contextPattern": "",
           "options": {
             "settings": {
               "contextPath": "/Coffees",
