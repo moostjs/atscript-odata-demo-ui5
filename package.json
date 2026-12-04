@@ -1,0 +1,25 @@
+{
+  "name": "atscript-odata-demo-ui5",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Roastery, the Roastery OData v4 service in a stock Fiori elements app on OpenUI5",
+  "license": "MIT",
+  "author": "Artem Maltsev <artem@maltsev.nl>",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "ui5 serve",
+    "build": "ui5 build --all --clean-dest --exclude-dependency-regexp \"^sap[.]fe[.]\" && node open-fe-build.mjs",
+    "lint": "ui5lint"
+  },
+  "dependencies": {
+    "@sap/open.fe": "1.153.0"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.1.0",
+    "@ui5/linter": "^1.23.10",
+    "ui5-middleware-simpleproxy": "^3.9.0"
+  }
+}

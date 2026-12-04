@@ -1,0 +1,43 @@
+# The app, the OpenUI5 libraries it runs on (Fiori elements comes from @sap/open.fe in package.json),
+# and the dev server's proxy to the service.
+specVersion: "4.0"
+metadata:
+  name: roastery
+type: application
+framework:
+  name: OpenUI5
+  version: "1.153.0"
+  libraries:
+    - name: sap.f
+    - name: sap.m
+    - name: sap.tnt
+    - name: sap.ui.core
+    - name: sap.ui.fl
+    - name: sap.ui.layout
+    - name: sap.ui.mdc
+    - name: sap.ui.unified
+    - name: sap.uxap
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: open-fe-dev
+      beforeMiddleware: serveResources
+    - name: odata-proxy
+      afterMiddleware: compression
+      mountPath: /odata/v4/roastery
+---
+specVersion: "4.0"
+metadata:
+  name: odata-proxy
+kind: extension
+type: server-middleware
+middleware:
+  path: odata-proxy.js
+---
+specVersion: "4.0"
+metadata:
+  name: open-fe-dev
+kind: extension
+type: server-middleware
+middleware:
+  path: open-fe-dev.js
