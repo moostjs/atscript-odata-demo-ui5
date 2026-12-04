@@ -35,7 +35,7 @@ data, and it resets every 30 minutes.
   table, or an item's own page). The amounts and the total follow each change. Save sends the draft to be checked: the
   service's refusals, such as a delivery before the order date or more kg than the stock holds, land on the fields
   they are about, and the draft stays. Discard Draft drops the changes. An order that is shipped, delivered or
-  cancelled no longer changes, and its Edit says so.
+  cancelled no longer changes, so it has no Edit.
 - Create an order from its list: a dialog asks for the café, then the new order opens as a draft, with the café's
   country and city, and its own Create saves it.
 - On the Orders list, see the drafts too, and filter by their Editing Status. The service has no users, so a draft is
@@ -67,7 +67,7 @@ SAPUI5, so its bars are a small SVG chart of its own.
 | Path | What |
 | --- | --- |
 | `webapp/manifest.json` | the app: the Overview, three List Reports and their Object Pages (Fiori elements' templates), their routes, and the service |
-| `webapp/annotations/annotation.xml` | the layout: columns, filters, titles, header figures, sections, action buttons, the order status's colours, that the list reads the coffees again after Reprice all, and what an order's draft reads again after a change: an item's amount, the order's total, a new order's café. It also repeats four of the service's value lists with their constant moved last, since Fiori elements shows a dropdown's first column |
+| `webapp/annotations/annotation.xml` | the layout: columns, filters, titles, header figures, sections, action buttons, the order status's colours, when an order has Edit, that the list reads the coffees again after Reprice all, and what an order's draft reads again after a change: an item's amount, the order's total, a new order's café. It also repeats four of the service's value lists with their constant moved last, since Fiori elements shows a dropdown's first column |
 | `webapp/Component.js` | the Fiori elements app component; everything else is in the manifest |
 | `webapp/shell/` | a header with the Overview, the three lists and About. Fiori elements on OpenUI5 has no launchpad, so this small view holds the app, and its tabs go to the app's pages |
 | `webapp/ext/overview/` | the Overview: its view, its controller, which reads the page's data in one `$batch`, its bar chart (`BarChart.js`) and its styles |

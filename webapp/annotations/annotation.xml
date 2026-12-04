@@ -287,6 +287,16 @@
             <Record Type="UI.ReferenceFacet"><PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#total"/></Record>
           </Collection>
         </Annotation>
+        <!-- a shipped, delivered or cancelled order no longer changes: no Edit -->
+        <Annotation Term="UI.UpdateHidden">
+          <Or>
+            <Eq><Path>status_code</Path><String>S</String></Eq>
+            <Or>
+              <Eq><Path>status_code</Path><String>D</String></Eq>
+              <Eq><Path>status_code</Path><String>X</String></Eq>
+            </Or>
+          </Or>
+        </Annotation>
         <!-- each is available by the order's state (Core.OperationAvailable in the $metadata) -->
         <Annotation Term="UI.Identification">
           <Collection>
