@@ -1,7 +1,7 @@
 // A dialog over a new row. The row exists at once, but only on the page: a transient context in an update group of
 // its own, which the dialog's fields are bound to. Create sends it; the service's refusals, a required field left
 // empty among them, come back as the model's messages on the fields they are about, and the dialog stays open.
-// Cancel drops the row.
+// Cancel drops the row. The dialog's messages go when it closes or sends again; the page's other messages stay.
 sap.ui.define(["sap/ui/core/Messaging"], (Messaging) => {
   "use strict";
 
@@ -13,6 +13,9 @@ sap.ui.define(["sap/ui/core/Messaging"], (Messaging) => {
       .getData()
       .filter((message) => message.getTargets().some((target) => target.startsWith(path)));
 
+  /** Whether a message is about the entity set `path` or has no target, as the service's "Multiple errors occurred". */
+  const isAboutSet = (message, path) => message.getTargets().every((target) => !target || target.startsWith(path));
+
   /**
    * Opens the fragment `fragment` over a new row of the entity set `path` (such as "/Coffees") with `data`, on the
    * page of `api` (Fiori elements' ExtensionAPI). `controller` adds the fragment's own handlers. Resolves with the
@@ -22,10 +25,12 @@ sap.ui.define(["sap/ui/core/Messaging"], (Messaging) => {
     const model = api.getModel();
     const context = model.bindList(path, undefined, [], [], { $$updateGroupId: GROUP }).create(data, true);
     const transientPath = context.getPath();
+    let sent = []; // the messages the last Create brought: those about the row, and the service's summary of them
+    const removeMessages = () => Messaging.removeMessages([...sent, ...messagesOf(transientPath)]);
     let done;
     const result = new Promise((resolve) => (done = resolve));
     const close = (created) => {
-      Messaging.removeMessages(messagesOf(transientPath));
+      removeMessages();
       dialog.close();
       dialog.destroy();
       done(created);
@@ -42,10 +47,14 @@ sap.ui.define(["sap/ui/core/Messaging"], (Messaging) => {
       controller: {
         ...controller,
         async onCreate() {
-          Messaging.removeMessages(messagesOf(transientPath));
+          removeMessages();
+          const before = new Set(Messaging.getMessageModel().getData());
           dialog.setBusy(true);
           await model.submitBatch(GROUP);
           dialog.setBusy(false);
+          sent = Messaging.getMessageModel()
+            .getData()
+            .filter((message) => !before.has(message) && isAboutSet(message, path));
         },
         onCancel: cancel,
       },
