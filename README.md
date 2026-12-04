@@ -31,8 +31,8 @@ data, and it resets every 30 minutes.
 - Run the actions, each enabled when the service says it is available: retire a coffee, confirm, ship or cancel an
   order, and receive beans or reprice all coffees from the Coffees list.
 - Edit a field in place: double-click it (or use its pencil), change it and save. That sends a PATCH with the row's
-  version token. When the service refuses, its message lands on the field it is about: a price below cost on Price, a
-  region outside the coffee's origin on Region. Origin and Region are edited together.
+  version token. Origin and Region are edited together. When the service refuses the change, such as a price below
+  cost, the page doesn't say so: see below.
 - Create a coffee, a café or an order from its list, and add items to a new order from its page. A dialog asks for
   the fields; the service's refusals land on the field they are about, and the new row's page opens.
 - Edit an order's item on its own page, and delete coffees and cafés (the service refuses one that is in use).
@@ -40,6 +40,12 @@ data, and it resets every 30 minutes.
 Create and Add item are the app's own custom actions, on Fiori elements' extension point for them: stock Fiori elements
 V4 offers Create only on services with drafts or sticky sessions, which the Roastery service doesn't have. For the same
 reason there is no Edit button: fields are edited in place.
+
+Fiori elements' inline edit holds a change until you save it only on a service with drafts, for a draft's saved row.
+On this service, which has none, the change goes out as soon as you press Enter or leave the field. Saving then finds
+nothing left to send, so Fiori elements ends the edit and clears the page's messages, the service's refusal among
+them. The refused value stays on the page, unsaved, and goes out again with the row's next change, which the service
+refuses too, until you reload the page.
 
 The Overview, where the app starts, shows the order pipeline, the revenue of the last six months, the bestsellers of
 the last 12 weeks and the beans in stock by origin. It is a custom page, on Fiori elements' extension point for one,
