@@ -1,0 +1,31 @@
+<!-- What a launchpad would give: a header with the three lists, and the Fiori elements app under it -->
+<mvc:View
+  controllerName="roastery.shell.Shell"
+  displayBlock="true"
+  height="100%"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:tnt="sap.tnt"
+>
+  <tnt:ToolPage>
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Image src="favicon.svg" width="1.5rem" height="1.5rem" decorative="true" />
+        <Title text="{i18n>appTitle}" level="H1" />
+        <IconTabHeader id="lists" mode="Inline" backgroundDesign="Transparent" select=".onSelect">
+          <items>
+            <IconTabFilter key="Coffees" text="{i18n>coffees}" />
+            <IconTabFilter key="Orders" text="{i18n>orders}" />
+            <IconTabFilter key="Cafes" text="{i18n>cafes}" />
+          </items>
+        </IconTabHeader>
+        <ToolbarSpacer />
+        <Button icon="sap-icon://hint" tooltip="{i18n>about}" type="Transparent" press=".onAbout" />
+      </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:mainContents>
+      <core:ComponentContainer name="roastery" manifest="true" async="true" height="100%" />
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>
