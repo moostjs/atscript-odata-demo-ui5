@@ -4,7 +4,8 @@ Roastery is a coffee roaster's wholesale desk: coffees, orders with their items,
 Roastery OData v4 service in the stock SAP Fiori® elements V4 templates, List Report and Object Page, on
 [OpenUI5](https://openui5.org). The templates are unchanged and the app has no page code. The pages come from the
 service's `$metadata`, with its labels, texts, value lists, capabilities, version tokens and when each action is
-available, plus the app's annotation file, which says what goes where.
+available, plus the app's annotation file, which says what goes where. The app is in English, like the service,
+whatever the browser's language, its dates and numbers included.
 
 ## Run it
 
