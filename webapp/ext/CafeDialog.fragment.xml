@@ -1,0 +1,26 @@
+<!-- A new café (Create.js). A field's label is the service's (Common.Label). -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+  <Dialog title="{i18n>newCafe}" contentWidth="26rem">
+    <f:SimpleForm editable="true" layout="ColumnLayout">
+      <Label text="{name##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Input value="{name}" required="true" />
+      <Label text="{country_code##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Select
+        selectedKey="{country_code}"
+        forceSelection="false"
+        required="true"
+        items="{path: '/Countries', filters: {path: 'isMarket', operator: 'EQ', value1: true}, sorter: {path: 'name'}, templateShareable: false}"
+      >
+        <core:Item key="{code}" text="{name}" />
+      </Select>
+      <Label text="{city##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Input value="{city}" required="true" />
+    </f:SimpleForm>
+    <beginButton>
+      <Button text="{i18n>create}" type="Emphasized" press=".onCreate" />
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onCancel" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

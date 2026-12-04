@@ -105,6 +105,13 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "enableExport": false
+                  },
+                  "actions": {
+                    "create": {
+                      "press": "roastery.ext.Create.coffee",
+                      "text": "{i18n>create}",
+                      "requiresSelection": false
+                    }
                   }
                 }
               }
@@ -147,6 +154,13 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "enableExport": false
+                  },
+                  "actions": {
+                    "create": {
+                      "press": "roastery.ext.Create.order",
+                      "text": "{i18n>create}",
+                      "requiresSelection": false
+                    }
                   }
                 }
               }
@@ -176,6 +190,14 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "enableExport": false
+                  },
+                  "actions": {
+                    "addItem": {
+                      "press": "roastery.ext.Create.item",
+                      "text": "{i18n>addItem}",
+                      "requiresSelection": false,
+                      "enabled": "{= ${canConfirm} === true }"
+                    }
                   }
                 }
               }
@@ -218,6 +240,13 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "enableExport": false
+                  },
+                  "actions": {
+                    "create": {
+                      "press": "roastery.ext.Create.cafe",
+                      "text": "{i18n>create}",
+                      "requiresSelection": false
+                    }
                   }
                 }
               }

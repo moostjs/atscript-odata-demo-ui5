@@ -1,0 +1,51 @@
+<!-- A new coffee (Create.js): the service's required fields. A field's label is the service's (Common.Label). -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+  <Dialog title="{i18n>newCoffee}" contentWidth="26rem">
+    <f:SimpleForm editable="true" layout="ColumnLayout">
+      <Label text="{name##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Input value="{name}" required="true" />
+      <Label text="{origin_code##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Select
+        selectedKey="{origin_code}"
+        forceSelection="false"
+        required="true"
+        change=".onOriginChange"
+        items="{path: '/Countries', filters: {path: 'isOrigin', operator: 'EQ', value1: true}, sorter: {path: 'name'}, templateShareable: false}"
+      >
+        <core:Item key="{code}" text="{name}" />
+      </Select>
+      <Label text="{region_code##@com.sap.vocabularies.Common.v1.Label}" />
+      <Select
+        id="region"
+        selectedKey="{region_code}"
+        forceSelection="false"
+        items="{path: '/Regions', filters: {path: 'country_code', operator: 'EQ', value1: ''}, sorter: {path: 'name'}, templateShareable: false}"
+      >
+        <core:Item key="{code}" text="{name}" />
+      </Select>
+      <Label text="{process_code##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Select
+        selectedKey="{process_code}"
+        forceSelection="false"
+        required="true"
+        items="{path: '/Processes', templateShareable: false}"
+      >
+        <core:Item key="{code}" text="{name}" />
+      </Select>
+      <Label text="{roastLevel##@com.sap.vocabularies.Common.v1.Label}" />
+      <StepInput value="{roastLevel}" min="1" max="5" />
+      <Label text="{price##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Input value="{price}" required="true" description="EUR" />
+      <Label text="{costPrice##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <Input value="{costPrice}" required="true" description="EUR" />
+      <Label text="{stockKg##@com.sap.vocabularies.Common.v1.Label}" />
+      <Input value="{stockKg}" />
+    </f:SimpleForm>
+    <beginButton>
+      <Button text="{i18n>create}" type="Emphasized" press=".onCreate" />
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onCancel" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

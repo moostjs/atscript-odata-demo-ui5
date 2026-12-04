@@ -1,0 +1,26 @@
+<!-- A new order (Create.js): the service fills in the ship-to country and city from the café, and today's date. -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+  <Dialog title="{i18n>newOrder}" contentWidth="26rem">
+    <f:SimpleForm editable="true" layout="ColumnLayout">
+      <Label text="{cafe_ID##@com.sap.vocabularies.Common.v1.Label}" required="true" />
+      <ComboBox
+        selectedKey="{cafe_ID}"
+        required="true"
+        showSecondaryValues="true"
+        items="{path: '/Cafes', sorter: {path: 'name'}, templateShareable: false}"
+      >
+        <core:ListItem key="{ID}" text="{name}" additionalText="{city}" />
+      </ComboBox>
+      <Label text="{deliveryDate##@com.sap.vocabularies.Common.v1.Label}" />
+      <DatePicker value="{deliveryDate}" />
+      <Label text="{note##@com.sap.vocabularies.Common.v1.Label}" />
+      <Input value="{note}" />
+    </f:SimpleForm>
+    <beginButton>
+      <Button text="{i18n>create}" type="Emphasized" press=".onCreate" />
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onCancel" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
