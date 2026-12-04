@@ -12,15 +12,17 @@
     <tnt:header>
       <tnt:ToolHeader>
         <Image src="favicon.svg" width="1.5rem" height="1.5rem" decorative="true" />
-        <Title text="{i18n>appTitle}" level="H1" />
+        <Title text="{i18n>appTitle}" level="H1" class="sapUiHideOnPhone" />
         <IconTabHeader id="lists" mode="Inline" backgroundDesign="Transparent" select=".onSelect">
+          <layoutData>
+            <OverflowToolbarLayoutData shrinkable="true" />
+          </layoutData>
           <items>
             <IconTabFilter key="Coffees" text="{i18n>coffees}" />
             <IconTabFilter key="Orders" text="{i18n>orders}" />
             <IconTabFilter key="Cafes" text="{i18n>cafes}" />
           </items>
         </IconTabHeader>
-        <ToolbarSpacer />
         <Button icon="sap-icon://hint" tooltip="{i18n>about}" type="Transparent" press=".onAbout" />
       </tnt:ToolHeader>
     </tnt:header>
