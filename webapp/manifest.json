@@ -1,0 +1,248 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "roastery",
+    "type": "application",
+    "i18n": {
+      "bundleName": "roastery.i18n.i18n",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "0.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/roastery/",
+        "type": "OData",
+        "settings": {
+          "annotations": ["annotation"],
+          "odataVersion": "4.0"
+        }
+      },
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://product"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.153.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "roastery.i18n.i18n",
+          "supportedLocales": [""],
+          "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        { "name": "CoffeesList", "pattern": ":?query:", "target": "CoffeesList" },
+        { "name": "CoffeesObjectPage", "pattern": "Coffees({key}):?query:", "target": "CoffeesObjectPage" },
+        { "name": "OrdersList", "pattern": "Orders:?query:", "target": "OrdersList" },
+        { "name": "OrdersObjectPage", "pattern": "Orders({key}):?query:", "target": "OrdersObjectPage" },
+        { "name": "OrderItemsObjectPage", "pattern": "Orders({key})/items({key2}):?query:", "target": "OrderItemsObjectPage" },
+        { "name": "CafesList", "pattern": "Cafes:?query:", "target": "CafesList" },
+        { "name": "CafesObjectPage", "pattern": "Cafes({key}):?query:", "target": "CafesObjectPage" }
+      ],
+      "targets": {
+        "CoffeesList": {
+          "type": "Component",
+          "id": "CoffeesList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Coffees",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Coffees": {
+                  "detail": {
+                    "route": "CoffeesObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CoffeesObjectPage": {
+          "type": "Component",
+          "id": "CoffeesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Coffees",
+              "editableHeaderContent": false,
+              "inlineEdit": {
+                "disabledFields": [],
+                "connectedFields": [["origin_code", "region_code"]]
+              }
+            }
+          }
+        },
+        "OrdersList": {
+          "type": "Component",
+          "id": "OrdersList",
+          "name": "sap.fe.templates.ListReport",
+          "contextPattern": "",
+          "options": {
+            "settings": {
+              "contextPath": "/Orders",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Orders": {
+                  "detail": {
+                    "route": "OrdersObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "OrdersObjectPage": {
+          "type": "Component",
+          "id": "OrdersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Orders",
+              "editableHeaderContent": false,
+              "inlineEdit": {
+                "disabledFields": []
+              },
+              "navigation": {
+                "items": {
+                  "detail": {
+                    "route": "OrderItemsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "OrderItemsObjectPage": {
+          "type": "Component",
+          "id": "OrderItemsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "contextPattern": "/OrderItems({key2})",
+          "options": {
+            "settings": {
+              "contextPath": "/Orders/items",
+              "editableHeaderContent": false,
+              "inlineEdit": {
+                "disabledFields": []
+              }
+            }
+          }
+        },
+        "CafesList": {
+          "type": "Component",
+          "id": "CafesList",
+          "name": "sap.fe.templates.ListReport",
+          "contextPattern": "",
+          "options": {
+            "settings": {
+              "contextPath": "/Cafes",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Cafes": {
+                  "detail": {
+                    "route": "CafesObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CafesObjectPage": {
+          "type": "Component",
+          "id": "CafesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Cafes",
+              "editableHeaderContent": false,
+              "inlineEdit": {
+                "disabledFields": []
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
