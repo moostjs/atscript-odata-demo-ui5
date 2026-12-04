@@ -87,7 +87,9 @@ text keys. In development, OpenUI5 also asks for `Component-preload.js`, which o
 The app's code is [MIT](LICENSE). OpenUI5 is [Apache 2.0](https://github.com/UI5/openui5/blob/master/LICENSE.txt).
 Fiori elements for OpenUI5, the npm package `@sap/open.fe`, is licensed by SAP under the
 [SAP Freeware License Agreement](https://tools.hana.ondemand.com/sap-freeware-license.txt): installing the dependencies
-means you accept it, and it is for your own internal use. This repository contains none of its files.
+means you accept it, and it is for your own internal use. This repository contains none of its files. The dev tool
+`@ui5/linter` installs `@sapui5/types`, which SAP licenses under the
+[SAP Developer License Agreement](https://tools.hana.ondemand.com/developer-license-3_2.txt).
 
 SAP, SAP Fiori, SAPUI5 and other SAP products and services mentioned herein, as well as their respective logos, are
 trademarks or registered trademarks of SAP SE (or an SAP affiliate company) in Germany and other countries. This demo
