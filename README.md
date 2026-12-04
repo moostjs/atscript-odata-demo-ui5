@@ -2,9 +2,10 @@
 
 Roastery is a coffee roaster's wholesale desk: coffees, orders with their items, and cafés. This app shows the
 Roastery OData v4 service in the stock SAP Fiori® elements V4 templates, List Report and Object Page, on
-[OpenUI5](https://openui5.org). The templates are unchanged and the app has no page code. The pages come from the
-service's `$metadata`, with its labels, texts, value lists, capabilities, version tokens and when each action is
-available, plus the app's annotation file, which says what goes where. The app is in English, like the service,
+[OpenUI5](https://openui5.org). The templates are unchanged. The pages come from the service's `$metadata`, with its
+labels, texts, value lists, capabilities, version tokens and when each action is available, plus the app's annotation
+file, which says what goes where. The app's own code is a header with the three lists, and the dialogs of Create and
+Add item. The app is in English, like the service,
 whatever the browser's language, its dates and numbers included.
 
 ## Run it
@@ -28,23 +29,27 @@ data, and it resets every 30 minutes.
 - On a page, see the header figures (price and stock, an order's status and total) and the sections, with the value
   helps the service describes.
 - Run the actions, each enabled when the service says it is available: retire a coffee, confirm, ship or cancel an
-  order, and receive beans from the Coffees list.
+  order, and receive beans or reprice all coffees from the Coffees list.
 - Edit a field in place: double-click it (or use its pencil), change it and save. That sends a PATCH with the row's
   version token. When the service refuses, its message lands on the field it is about: a price below cost on Price, a
   region outside the coffee's origin on Region. Origin and Region are edited together.
+- Create a coffee, a café or an order from its list, and add items to a new order from its page. A dialog asks for
+  the fields; the service's refusals land on the field they are about, and the new row's page opens.
 - Edit an order's item on its own page, and delete coffees and cafés (the service refuses one that is in use).
 
-A full Edit mode and Create are in Fiori elements V4 for services with drafts or sticky sessions. The Roastery service
-has neither, so this app has no Edit button and no Create, and an order's items are edited but not added.
+Create and Add item are the app's own custom actions, on Fiori elements' extension point for them: stock Fiori elements
+V4 offers Create only on services with drafts or sticky sessions, which the Roastery service doesn't have. For the same
+reason there is no Edit button: fields are edited in place.
 
 ## What's where
 
 | Path | What |
 | --- | --- |
 | `webapp/manifest.json` | the app: three List Reports and their Object Pages (Fiori elements' templates), their routes, and the service |
-| `webapp/annotations/annotation.xml` | the layout: columns, filters, titles, header figures, sections, action buttons and the order status's colours. It also repeats four of the service's value lists with their constant moved last, since Fiori elements shows a dropdown's first column |
+| `webapp/annotations/annotation.xml` | the layout: columns, filters, titles, header figures, sections, action buttons, the order status's colours, and that the list reads the coffees again after Reprice all. It also repeats four of the service's value lists with their constant moved last, since Fiori elements shows a dropdown's first column |
 | `webapp/Component.js` | the Fiori elements app component; everything else is in the manifest |
 | `webapp/shell/` | a header with the three lists and About. Fiori elements on OpenUI5 has no launchpad, so this small view holds the app, and its tabs go to the app's lists |
+| `webapp/ext/` | Create and Add item: the actions (`Create.js`, wired in the manifest's `controlConfiguration`), a dialog over a new row that the service creates on Create (`CreateDialog.js`), and one dialog for each (`*.fragment.xml`) |
 | `webapp/index.html`, `webapp/i18n/`, `webapp/favicon.svg` | the page, its texts and the roaster's bean |
 | `ui5.yaml` | the OpenUI5 libraries the app uses, and the dev server's two additions below |
 | `odata-proxy.js` | the dev server's proxy from `/odata/v4/roastery` to `ODATA_URL` |
@@ -55,7 +60,8 @@ Read the code in this order:
 
 1. `webapp/manifest.json`
 2. `webapp/annotations/annotation.xml`
-3. `webapp/shell/`
+3. `webapp/ext/`
+4. `webapp/shell/`
 
 ## Your own service
 
