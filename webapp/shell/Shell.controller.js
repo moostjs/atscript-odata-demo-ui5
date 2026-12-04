@@ -4,8 +4,8 @@ sap.ui.define(
   (MessageBox, Controller, HashChanger, ResourceModel) => {
     "use strict";
 
-    /** The list a hash is in: Orders(1079) is in Orders, the empty hash in Coffees. */
-    const listOf = (hash) => /^(Coffees|Orders|Cafes)/.exec(hash)?.[1] ?? "Coffees";
+    /** The list a hash is in: Orders(1079) and /Orders(1079) are in Orders, the empty hash in Coffees. */
+    const listOf = (hash) => /^\/?(Coffees|Orders|Cafes)/.exec(hash)?.[1] ?? "Coffees";
 
     return Controller.extend("roastery.shell.Shell", {
       onInit() {
