@@ -174,13 +174,6 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "enableExport": false
-                  },
-                  "actions": {
-                    "create": {
-                      "press": "roastery.ext.Create.order",
-                      "text": "{i18n>create}",
-                      "requiresSelection": false
-                    }
                   }
                 }
               }
@@ -195,9 +188,6 @@
             "settings": {
               "contextPath": "/Orders",
               "editableHeaderContent": false,
-              "inlineEdit": {
-                "disabledFields": []
-              },
               "navigation": {
                 "items": {
                   "detail": {
@@ -209,14 +199,9 @@
                 "items/@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
                     "type": "ResponsiveTable",
-                    "enableExport": false
-                  },
-                  "actions": {
-                    "addItem": {
-                      "press": "roastery.ext.Create.item",
-                      "text": "{i18n>addItem}",
-                      "requiresSelection": false,
-                      "enabled": "{= ${canConfirm} === true }"
+                    "enableExport": false,
+                    "creationMode": {
+                      "name": "Inline"
                     }
                   }
                 }
@@ -228,14 +213,10 @@
           "type": "Component",
           "id": "OrderItemsObjectPage",
           "name": "sap.fe.templates.ObjectPage",
-          "contextPattern": "/OrderItems({key2})",
           "options": {
             "settings": {
               "contextPath": "/Orders/items",
-              "editableHeaderContent": false,
-              "inlineEdit": {
-                "disabledFields": []
-              }
+              "editableHeaderContent": false
             }
           }
         },

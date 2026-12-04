@@ -3,7 +3,8 @@
      when each action is available; this file adds what Fiori elements draws from them: the columns and filters of
      each list (UI.LineItem, UI.SelectionFields), the object pages' titles, header figures and sections (UI.HeaderInfo,
      UI.DataPoint, UI.HeaderFacets, UI.Facets, UI.FieldGroup), the actions' buttons (UI.DataFieldForAction), the
-     colour of an order's status (Criticality) and what an action changes (Common.SideEffects). -->
+     colour of an order's status (Criticality) and what an action or a change in an order's draft changes
+     (Common.SideEffects). -->
 <edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
   <edmx:Reference Uri="/odata/v4/roastery/$metadata">
     <edmx:Include Namespace="Roastery"/>
@@ -303,6 +304,28 @@
             </Record>
           </Collection>
         </Annotation>
+        <!-- in an order's draft, the page reads again what the service derives: the total when an item changes, and
+             the café's name and the ship-to country and city when a new order's café is picked -->
+        <Annotation Term="Common.SideEffects" Qualifier="items">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection><NavigationPropertyPath>items</NavigationPropertyPath></Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection><String>total</String></Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="cafe">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceProperties">
+              <Collection><PropertyPath>cafe_ID</PropertyPath></Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection><String>cafeName</String><String>country_code</String><String>countryName</String><String>city</String></Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
         <Annotation Term="UI.FieldGroup" Qualifier="details">
           <Record Type="UI.FieldGroupType">
             <PropertyValue Property="Data">
@@ -411,6 +434,21 @@
             <Record Type="UI.DataField"><PropertyValue Property="Value" Path="unitPrice"/></Record>
             <Record Type="UI.DataField"><PropertyValue Property="Value" Path="amount"/></Record>
           </Collection>
+        </Annotation>
+        <!-- in an order's draft, an item's coffee and kg give its name, price and amount -->
+        <Annotation Term="Common.SideEffects" Qualifier="amount">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceProperties">
+              <Collection>
+                <PropertyPath>coffee_ID</PropertyPath>
+                <PropertyPath>quantityKg</PropertyPath>
+                <PropertyPath>unitPrice</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection><String>coffeeName</String><String>unitPrice</String><String>amount</String></Collection>
+            </PropertyValue>
+          </Record>
         </Annotation>
         <Annotation Term="UI.DataPoint" Qualifier="amount">
           <Record Type="UI.DataPointType">

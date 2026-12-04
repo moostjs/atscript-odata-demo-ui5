@@ -1,6 +1,7 @@
-// The app's Create and Add item: custom actions (Fiori elements' extension point, wired in manifest.json under
-// controlConfiguration → actions), each a dialog over a new row (CreateDialog.js). Stock Fiori elements V4 creates
-// rows only in services with drafts or sticky sessions, which the Roastery service doesn't have.
+// The app's Create of a coffee and of a café: custom actions (Fiori elements' extension point, wired in manifest.json
+// under controlConfiguration → actions), each a dialog over a new row (CreateDialog.js). Stock Fiori elements V4
+// creates rows only in sets with drafts or sticky sessions: in the Roastery service, Orders have drafts, and Coffees
+// and Cafés don't.
 sap.ui.define(["roastery/ext/CreateDialog", "sap/ui/core/Fragment", "sap/ui/model/Filter"], (open, Fragment, Filter) => {
   "use strict";
 
@@ -27,15 +28,6 @@ sap.ui.define(["roastery/ext/CreateDialog", "sap/ui/core/Fragment", "sap/ui/mode
     },
     cafe() {
       return create(this, "/Cafes", "CafeDialog", {});
-    },
-    order() {
-      return create(this, "/Orders", "OrderDialog", {});
-    },
-    // The order's items are added to the set (the service takes POST on OrderItems, not on an order's items),
-    // then the page reads the items and the order again: its total, and its version token for the next edit.
-    async item(order) {
-      const added = await open(this, { path: "/OrderItems", fragment: "roastery.ext.ItemDialog", data: { order_ID: order.getProperty("ID") } });
-      if (added) await this.refresh();
     },
   };
 });
