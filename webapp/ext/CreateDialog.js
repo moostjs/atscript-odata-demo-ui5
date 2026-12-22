@@ -50,8 +50,11 @@ sap.ui.define(["sap/ui/core/Messaging"], (Messaging) => {
           removeMessages();
           const before = new Set(Messaging.getMessageModel().getData());
           dialog.setBusy(true);
-          await model.submitBatch(GROUP);
-          dialog.setBusy(false);
+          try {
+            await model.submitBatch(GROUP);
+          } finally {
+            dialog.setBusy(false); // also when the service was not reached: Create can be pressed again
+          }
           sent = Messaging.getMessageModel()
             .getData()
             .filter((message) => !before.has(message) && isAboutSet(message, path));
