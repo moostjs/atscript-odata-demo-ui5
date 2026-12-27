@@ -1,0 +1,15 @@
+# Patched releases for @ui5/cli 4.1.0, the newest stable one, whose own ranges stop at vulnerable
+# ones (`pnpm audit`). All of it is build tooling. Remove an override when @ui5/cli brings the fix.
+# Two stay open, as their patched majors break their parents: tar 8 (no stream for pacote to write
+# a download into) and domutils 4 (cheerio 1.0.0 fails on it).
+overrides:
+  # downloads the OpenUI5 libraries; 21 also brings a patched sigstore
+  "@ui5/project>pacote": ^21.5.1
+  # glob 14 is the first patched one, and made for minimatch 11: with glob 10, minimatch 11 finds
+  # no files for some patterns
+  glob@10: ^14.0.6
+  glob@13: ^14.0.6
+  minimatch@9: ^11.0.8
+  minimatch@10: ^11.0.8
+  # the selectors of cheerio, which only the self-contained build uses
+  css-what@6: ^8.1.0
